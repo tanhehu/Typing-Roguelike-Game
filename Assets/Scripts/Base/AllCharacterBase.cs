@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public abstract class AllCharacterBase : MoveController, IDeath, IWordHolder
+public class AllCharacterBase : MonoBehaviour, IDeath, IWordHolder
 {
     private bool isIdle = true;
     public bool isWalking = false;
@@ -10,6 +10,7 @@ public abstract class AllCharacterBase : MoveController, IDeath, IWordHolder
     public bool isAttacking = false;
 
     [Header("References")]
+    [SerializeField] protected MoveController move;
     [SerializeField] protected Animator animator;
     public Animator Animator => animator;
 
@@ -17,12 +18,12 @@ public abstract class AllCharacterBase : MoveController, IDeath, IWordHolder
     public Vector3 wordOffset { get; set; } = new Vector3(0, 1, 0);
     public Action destroy { get; set; }
 
-    private void OnEnable()
+    protected virtual void OnEnable()                                     // Bug: Not active
     {
         destroy += OnDeath;
     }
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         destroy -= OnDeath;
     }
@@ -42,11 +43,8 @@ public abstract class AllCharacterBase : MoveController, IDeath, IWordHolder
     }
 
     #region Base
-    public virtual void Move()
-    {
-        Direction.Normalize();
-        base.Move(Direction);
-    }
+
+    public virtual void Move() { }
 
     public virtual void Flip()
     {
@@ -70,7 +68,7 @@ public abstract class AllCharacterBase : MoveController, IDeath, IWordHolder
 
     public GameObject GameObject() { return this.gameObject; }
 
-    public virtual void OnHit(float damage = 0) { }
+    public virtual void OnHit(float damage = 0) { destroy?.Invoke(); }
 
     public virtual void OnDeath() { }
     #endregion

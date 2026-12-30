@@ -151,8 +151,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3130228583928662030}
-  - component: {fileID: 2395895218313619333}
   - component: {fileID: -3132963726468038176}
+  - component: {fileID: 2395895218313619333}
+  - component: {fileID: -698688918873666398}
+  - component: {fileID: 5365367483979913383}
   m_Layer: 7
   m_Name: Demon
   m_TagString: Untagged
@@ -176,26 +178,6 @@ Transform:
   - {fileID: 3510040151702719183}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2395895218313619333
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7779728831814543992}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fa12cdc80df4dee49ae5ff9029de1b2f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 0.2
-  isWalking: 0
-  isFacingRight: 1
-  isAttacking: 0
-  animator: {fileID: 7066013615805123665}
-  range: 2
-  damage: 20
-  target: {fileID: 0}
 --- !u!195 &-3132963726468038176
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -218,3 +200,51 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &2395895218313619333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7779728831814543992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa12cdc80df4dee49ae5ff9029de1b2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isWalking: 0
+  isFacingRight: 1
+  isAttacking: 0
+  move: {fileID: -698688918873666398}
+  animator: {fileID: 7066013615805123665}
+  dropPowerup: {fileID: 5365367483979913383}
+  target: {fileID: 0}
+  range: 2
+  damage: 20
+--- !u!114 &-698688918873666398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7779728831814543992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a153a4689f3a06448ab0a64cc04760df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 1
+--- !u!114 &5365367483979913383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7779728831814543992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac547fa2da98fd54eb54cdc8eb5db7cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropChance: 0
+  drop: 0

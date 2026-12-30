@@ -8,12 +8,17 @@ public class OrkController : EnemyBase
     public override void Start()
     {
         base.Start();
-        drop = UnityEngine.Random.Range(1, 100) <= (int)DropChance.Ork;
     }
 
     public override void OnDeath()
     {
         animator.Play("OrkDeath");
         base.OnDeath();
+    }
+
+    protected override IEnumerator OnDeathCoroutine()
+    {
+        yield return base.OnDeathCoroutine();
+        dropTrigger?.Invoke(DropChance.Ork);
     }
 }

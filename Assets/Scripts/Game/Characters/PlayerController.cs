@@ -4,13 +4,14 @@ using UnityEngine;
 using UnityEngine.UI;
 using System;
 
-public class Player : SingletonMonobehaviour<PlayerController>
-{
-
-}
+public class Player : SingletonMonobehaviour<PlayerController> {}
 
 public class PlayerController : AllCharacterBase
 {
+    [SerializeField] private GameObject playerTypingField;
+    public HealthController health;
+
+    private readonly int maxCharLength = 12;
     public bool disableInput = false;
     private float inputX;
     private float inputY;
@@ -20,19 +21,12 @@ public class PlayerController : AllCharacterBase
     private float signX;
     private float signY;
 
-    [Header("Health")]
-    public float health = 100f;
-    public Image healthImage;
-
-    [SerializeField] private GameObject playerTypingField;
-    private readonly int maxCharLength = 12;
-
     public override void Start()
     {
         base.Start();
         string json = PlayerPrefs.GetString("Speed");
         SpeedData data = JsonUtility.FromJson<SpeedData>(json);
-        speed = data.speed;
+        move.Speed = data.speed;
     }
 
     public override void Update()
@@ -65,8 +59,8 @@ public class PlayerController : AllCharacterBase
             if (goX) inputX = 1 * signX;
             if (goY) inputY = 1 * signY;
         }
-        Direction = new Vector3(inputX, inputY, 0);
-        transform.position += speed * Direction * Time.deltaTime;
+        move.Direction = new Vector3(inputX, inputY, 0);
+        transform.position += move.Speed * move.Direction * Time.deltaTime;
     }
 
     public override void Flip()
@@ -97,12 +91,7 @@ public class PlayerController : AllCharacterBase
 
     public override void OnHit(float damage)
     {
-        health -= damage;
-        healthImage.fillAmount = health / 100f;
-        if (health <= 0)
-        {
-            destroy?.Invoke();
-        }
+        health.ChangeHealth(-damage);
     }
 
     public override void OnDeath()
@@ -157,19 +146,19 @@ public class PlayerController : AllCharacterBase
 
     #endregion
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.layer == (int)LayerMask.Enemy)                                         // Check if collide with enemy
+        {
+            OnHit(collision.GetComponentInParent<EnemyBase>().damage);                      // Retrieve enemy damage
+        }
+    }
+
     public void MenuHandler()
     {
         if (Input.GetKey(KeyCode.Escape))
         {
             MenuController.Instance.OnPause();
-        }
-    }
-
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.gameObject.layer == (int)LayerMask.Enemy)                                         // Check if collide with enemy
-        {
-            OnHit(collision.gameObject.GetComponentInParent<EnemyBase>().damage);                      // Retrieve enemy damage
         }
     }
 

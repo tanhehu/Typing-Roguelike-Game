@@ -2,6 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum Buff
+{
+    None,
+    SlowTime,
+    RemoveCase,
+    TrimFirstTwo,
+    TrimLastTwo
+}
+
 public class PowerupListController : SingletonMonobehaviour<PowerupListController>
 {
     public List<PowerupController> powerupList;

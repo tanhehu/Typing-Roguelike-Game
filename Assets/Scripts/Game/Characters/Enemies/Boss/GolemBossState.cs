@@ -1,7 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Threading;
-using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 
 public abstract class GolemBossState
@@ -10,7 +6,6 @@ public abstract class GolemBossState
     protected Animator animator;
     protected Vector3 playerPos => Player.Instance.transform.position;
     protected float distance => Vector3.Distance(playerPos, golem.transform.position);
-    protected float timer = 0;
 
     public GolemBossState(GolemBossController golem) 
     { 
@@ -41,6 +36,7 @@ public class GolemBossSpawnState : GolemBossState
 public class GolemBossIdleWalkState : GolemBossState
 {
     public GolemBossIdleWalkState(GolemBossController golem) : base(golem) { }
+    private float timer = 0;
 
     public override void Enter()
     {
@@ -62,7 +58,8 @@ public class GolemBossIdleWalkState : GolemBossState
 
                 if (random == 0 && !golem.hasSpawn)
                 {
-                    golem.SpawnEnemy(UnityEngine.Random.Range(2, 6));
+                    golem.spawnEnemy.waveNum = Random.Range(3, 5);
+                    golem.spawnEnemy.Spawn(golem.spawnEnemy.waveNum);
                     golem.hasSpawn = true;
                 }
                 else golem.ChangeState(new GolemBossRangedState(golem));
@@ -70,11 +67,11 @@ public class GolemBossIdleWalkState : GolemBossState
                 timer = 0;
             }
 
-            if(golem.waveCount <= 0)
+            if(golem.spawnEnemy.waveNum <= 0)
             {
                 golem.ChangeState(new GolemBossWeakState(golem));
                 golem.hasSpawn = false;
-                golem.waveCount = 100000;
+                golem.spawnEnemy.waveNum = 100;
             }
         }
     }
@@ -136,8 +133,6 @@ public class GolemBossWeakState : GolemBossState
     public override void Exit()
     {
         animator.SetBool("Weak", false);
-
-        golem.health--;
         golem.word.Destroy();
     }
 }

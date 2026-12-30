@@ -11,8 +11,11 @@ GameObject:
   - component: {fileID: 8575857204666975232}
   - component: {fileID: 6384413488604396461}
   - component: {fileID: 871360641007055396}
-  - component: {fileID: 8143652446360959518}
   - component: {fileID: 8555954938028190990}
+  - component: {fileID: 8143652446360959518}
+  - component: {fileID: 6525324318265730421}
+  - component: {fileID: 8814126415009237960}
+  - component: {fileID: 6946771468653208041}
   m_Layer: 7
   m_Name: GolemBoss
   m_TagString: Untagged
@@ -108,31 +111,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &8143652446360959518
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5839522436399762049}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6174d17c064208c4389bac3e4da56b08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 0
-  isWalking: 0
-  isFacingRight: 1
-  isAttacking: 0
-  animator: {fileID: 871360641007055396}
-  range: 3.5
-  damage: 0
-  bulletPrb: {fileID: 1112081548328048077, guid: d79635465dd357248aa1c86a17750260, type: 3}
-  ork: {fileID: 8015617695686323216, guid: ededf119afdbca44c8bfb41e29bd7ec0, type: 3}
-  demon: {fileID: 2395895218313619333, guid: 36fbc53e83fef6b4cbcd0b85e62ad646, type: 3}
-  bloodMonster: {fileID: 6203441483490423930, guid: 01da46dd151d71e4e879aff7aa8a16ae, type: 3}
-  hasSpawn: 0
-  health: 3
 --- !u!70 &8555954938028190990
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -168,3 +146,76 @@ CapsuleCollider2D:
   m_Offset: {x: 1.2270393, y: 0.05112636}
   m_Size: {x: 1.1373348, y: 1.290715}
   m_Direction: 0
+--- !u!114 &8143652446360959518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5839522436399762049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6174d17c064208c4389bac3e4da56b08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isWalking: 0
+  isFacingRight: 1
+  isAttacking: 0
+  move: {fileID: 0}
+  animator: {fileID: 871360641007055396}
+  dropPowerup: {fileID: 8814126415009237960}
+  target: {fileID: 0}
+  range: 3.5
+  damage: 0
+  spawnEnemy: {fileID: 6525324318265730421}
+  bulletPrb: {fileID: 1112081548328048077, guid: d79635465dd357248aa1c86a17750260, type: 3}
+  hasSpawn: 0
+  health: {fileID: 6946771468653208041}
+--- !u!114 &6525324318265730421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5839522436399762049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2874f804f55b71049a8ed8ccbe326ee5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyPrefabs:
+  - {fileID: 6203441483490423930, guid: 01da46dd151d71e4e879aff7aa8a16ae, type: 3}
+  - {fileID: 2395895218313619333, guid: 36fbc53e83fef6b4cbcd0b85e62ad646, type: 3}
+  - {fileID: 8015617695686323216, guid: ededf119afdbca44c8bfb41e29bd7ec0, type: 3}
+  spawners: []
+  waveNum: 0
+--- !u!114 &8814126415009237960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5839522436399762049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac547fa2da98fd54eb54cdc8eb5db7cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropChance: 0
+  drop: 0
+--- !u!114 &6946771468653208041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5839522436399762049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c85666ad4e6acb42a7569aa7b475b57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentHealth: 3
+  maxHealth: 3
+  healthBar: {fileID: 0}
+  character: {fileID: 8143652446360959518}

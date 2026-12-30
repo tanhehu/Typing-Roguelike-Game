@@ -1,24 +1,9 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using Unity.Collections.LowLevel.Unsafe;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class WordList : SingletonMonobehaviour<WordListController>
 {
 
-}
-
-public enum Buff
-{
-    None,
-    SlowTime,
-    RemoveCase,
-    TrimFirstTwo,
-    TrimLastTwo
 }
 
 public class WordListController : MonoBehaviour
@@ -32,8 +17,6 @@ public class WordListController : MonoBehaviour
     public WordController wordPrb;
 
     public Buff buff = Buff.None;
-
-    public List<GameObject> bossSpawnEnemy;
 
     private void Awake()
     {

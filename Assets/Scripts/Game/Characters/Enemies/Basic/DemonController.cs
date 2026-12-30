@@ -8,12 +8,17 @@ public class DemonController : EnemyBase
     public override void Start()
     {
         base.Start();
-        drop = UnityEngine.Random.Range(1, 100) <= (int)DropChance.Demon;
     }
 
     public override void OnDeath()
     {
         animator.Play("DemonDeath");
         base.OnDeath();
+    }
+
+    protected override IEnumerator OnDeathCoroutine()
+    {
+        yield return base.OnDeathCoroutine();
+        dropTrigger?.Invoke(DropChance.Demon);
     }
 }

@@ -11,13 +11,7 @@ public class HealthBuff : PowerupEffectBase
 
     public override void ApplyEffect(PlayerController player)
     {
-        player.health += healthBuff;
-        if (player.health > 100)
-        {
-            player.health = 100;
-        }
-
-        player.healthImage.fillAmount = player.health / 100;
+        player.health.ChangeHealth(healthBuff);
         base.ApplyEffect(player);
     }
 }

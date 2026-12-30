@@ -6,7 +6,7 @@ public class MoveController : MonoBehaviour
 {
     private Vector3 direction;
     [Header("Move")]
-    [SerializeField] protected float speed;
+    [SerializeField] private float speed;
 
     public float Speed { get => speed; set => speed = value; } 
 

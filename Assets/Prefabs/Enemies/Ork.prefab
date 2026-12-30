@@ -9,8 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8587038011844685781}
-  - component: {fileID: 8015617695686323216}
   - component: {fileID: 9152035151796883864}
+  - component: {fileID: 8015617695686323216}
+  - component: {fileID: 5011049802585824073}
+  - component: {fileID: 3165359642753588931}
   m_Layer: 7
   m_Name: Ork
   m_TagString: Untagged
@@ -34,26 +36,6 @@ Transform:
   - {fileID: 5472070008136753152}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8015617695686323216
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 364320466742624775}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b926b6f6f747c864092ef999ce308d2f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 0.1
-  isWalking: 0
-  isFacingRight: 0
-  isAttacking: 0
-  animator: {fileID: 1742685139717220821}
-  range: 1.5
-  damage: 10
-  target: {fileID: 0}
 --- !u!195 &9152035151796883864
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -76,6 +58,54 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &8015617695686323216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364320466742624775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b926b6f6f747c864092ef999ce308d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isWalking: 0
+  isFacingRight: 0
+  isAttacking: 0
+  move: {fileID: 5011049802585824073}
+  animator: {fileID: 1742685139717220821}
+  dropPowerup: {fileID: 3165359642753588931}
+  target: {fileID: 0}
+  range: 1.5
+  damage: 10
+--- !u!114 &5011049802585824073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364320466742624775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a153a4689f3a06448ab0a64cc04760df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 1
+--- !u!114 &3165359642753588931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364320466742624775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac547fa2da98fd54eb54cdc8eb5db7cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropChance: 0
+  drop: 0
 --- !u!1 &7680598467188815443
 GameObject:
   m_ObjectHideFlags: 0

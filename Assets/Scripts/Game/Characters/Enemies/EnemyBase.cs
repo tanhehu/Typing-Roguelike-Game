@@ -1,25 +1,29 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
 using System;
+using System.Collections;
+using UnityEngine;
 using UnityEngine.AI;
 
 public class EnemyBase : AllCharacterBase, IDropPowerup
 {
+    [SerializeField] private DropPowerup dropPowerup;
+    [SerializeField] Transform target;
+
     [Header("Combat")]
     public float range;
     public float damage;
 
-    public int dropChance { get; set; }
-    public bool drop { get; set; }
-
     private Vector3 playerPos => Player.Instance.transform.position;
     private Vector3 distance => playerPos - transform.position;
 
-    [SerializeField] Transform target;
+    public Action<DropChance> dropTrigger { get; set; }
 
     NavMeshAgent agent;
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        dropPowerup.holder = this;
+    }
 
     public virtual void Awake()
     {
@@ -54,11 +58,7 @@ public class EnemyBase : AllCharacterBase, IDropPowerup
     }
 
     #region Base
-    public override void Move()
-    {
-        //Direction = distance;
-        //base.Move();
-    }
+
     public override void Attack()
     {
         isAttacking = distance.magnitude <= range ? true : false;
@@ -74,7 +74,7 @@ public class EnemyBase : AllCharacterBase, IDropPowerup
 
     public override void Animation()
     {
-        isWalking = distance.magnitude > range && !isAttacking && speed != 0;
+        isWalking = distance.magnitude > range && !isAttacking && move.Speed != 0;
         base.Animation();
     }
 
@@ -82,30 +82,22 @@ public class EnemyBase : AllCharacterBase, IDropPowerup
 
     #region Interfaces
 
-    public override void OnHit(float damage = 0) { destroy?.Invoke(); }
-
     public override void OnDeath()
     {
         TutorialController tutorial = TutorialController.Instance;
         if (tutorial != null) tutorial.killCount++;
 
         GolemBossController golem = GolemBoss.Instance;
-        if (golem != null) golem.waveCount--;
+        if (golem != null) golem.spawnEnemy.waveNum--;
 
         StartCoroutine(OnDeathCoroutine());
     }
 
     #endregion
 
-    private IEnumerator OnDeathCoroutine()
+    protected virtual IEnumerator OnDeathCoroutine()
     {
         yield return new WaitForSeconds(1);
-        PowerupController powerup;
-        if (drop)                                                                               
-        {
-            powerup = PowerupListController.Instance.SpawnPowerup();                            // Spawn powerup
-            if (powerup != null) { powerup.transform.position = this.transform.position; }                             // Set powerup position to enemy death position}
-        }
         this.gameObject.SetActive(false);
     }
 
@@ -115,6 +107,7 @@ public class EnemyBase : AllCharacterBase, IDropPowerup
         word.text.text = WordList.Instance.RandomizeWord(this);                                 // Choose a word from the word pool using its index                  
     }
 
+    #region Gizmo
     public void DrawRange()
     {
         Gizmos.color = Color.red;
@@ -125,14 +118,15 @@ public class EnemyBase : AllCharacterBase, IDropPowerup
     {
         DrawRange();
     }
+    #endregion
 
     public void SetSpeed(EnemyBase enemy, float speed)
     {
-        enemy.speed = speed;
+        enemy.move.Speed = speed;
     }
 
     public void SetPowerupChance(EnemyBase enemy, bool drop)
     {
-        enemy.drop = drop;
+        enemy.dropPowerup.drop = drop;
     }
 }

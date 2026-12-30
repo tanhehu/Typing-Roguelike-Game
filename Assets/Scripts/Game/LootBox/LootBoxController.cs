@@ -4,17 +4,17 @@ using UnityEngine;
 
 public class LootBoxController : MonoBehaviour, IWordHolder, IDropPowerup
 {
-    private Animator animator;
+    [SerializeField] private Animator animator;
+    [SerializeField] private DropPowerup dropPowerup;
     public WordController word { get; set; }
     public Vector3 wordOffset { get; set; } = new Vector3(0, 1, 0);
     public Action destroy { get; set; }
-
-    public int dropChance { get; set; }
-    public bool drop { get; set; }
+    public Action<DropChance> dropTrigger { get; set; }
 
     private void OnEnable()
     {
         destroy += Destroy;
+        dropPowerup.holder = this;
     }
 
     private void OnDisable()
@@ -22,15 +22,9 @@ public class LootBoxController : MonoBehaviour, IWordHolder, IDropPowerup
         destroy -= Destroy;
     }
 
-    private void Awake()
-    {
-        animator = GetComponent<Animator>();
-    }
-
     private void Start()
     {
         SpawnWord();
-        drop = UnityEngine.Random.Range(1, 100) <= (int)DropChance.LootBox;
     }
 
     #region Interfaces
@@ -53,12 +47,7 @@ public class LootBoxController : MonoBehaviour, IWordHolder, IDropPowerup
     private IEnumerator OnDestroyCoroutine()
     {
         yield return new WaitForSeconds(1);
-        PowerupController powerup;
-        if (drop)
-        {
-            powerup = PowerupListController.Instance.SpawnPowerup();                            // Spawn powerup
-            if (powerup != null) powerup.transform.position = this.transform.position;                               // Set powerup position to enemy death position
-        }
+        dropTrigger?.Invoke(DropChance.LootBox);
         gameObject.SetActive(false);
     }
 

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4622453070103476511}
   - component: {fileID: -7292353964169881957}
   - component: {fileID: 9213089839343079629}
+  - component: {fileID: 5757690397177360532}
   m_Layer: 0
   m_Name: LootBoxBasic
   m_TagString: Untagged
@@ -119,3 +120,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c236ae51b736944596f54ae372d5b2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animator: {fileID: -7292353964169881957}
+  dropPowerup: {fileID: 5757690397177360532}
+--- !u!114 &5757690397177360532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5973133865064571827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac547fa2da98fd54eb54cdc8eb5db7cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropChance: 0
+  drop: 0
